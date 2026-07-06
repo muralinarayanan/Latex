@@ -1,0 +1,16 @@
+% Begin Progress Circle
+\usepackage{calc}
+\newlength{\outerradius}
+\newlength{\innerradius}
+\setlength{\outerradius}{1cm}
+\setlength{\innerradius}{0.65cm}
+
+\newcommand{\progresscircle}[1]{
+	\begin{tikzpicture}
+		\fill[GWTGray1] (0,0) circle (\outerradius);
+		\fill[GWTVibrantGreen] (0,0) -- (0, \outerradius)
+		arc (90:90-3.6*100*#1:\outerradius) -- (0,0);
+		\fill[white] (0,0) circle (\innerradius);
+		\node (0,0) {\sffamily \pgfmathparse{int(#1*100)}\pgfmathresult\%};
+	\end{tikzpicture}
+}
